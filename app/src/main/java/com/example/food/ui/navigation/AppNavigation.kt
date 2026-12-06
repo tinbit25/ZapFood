@@ -55,6 +55,7 @@ import com.example.food.ui.screens.support.SupportTicketScreen
 import com.example.food.ui.screens.admin.AdminSupportDashboardScreen
 import com.example.food.ui.screens.feedback.FeedbackScreen
 import com.example.food.ui.screens.onboarding.OnboardingScreen
+import com.example.food.ui.screens.onboarding.LanguageSelectionScreen
 import com.example.food.ui.viewmodel.OnboardingViewModel
 import com.example.food.data.datastore.OnboardingDataStore
 import com.example.food.ui.screens.settings.SettingsScreen
@@ -235,6 +236,21 @@ fun AppNavigation(
                         navController.navigate(Screen.Onboarding.route) {
                             popUpTo(Screen.Splash.route) { inclusive = true }
                         }
+                    },
+                    onNavigateToLanguageSelection = {
+                        navController.navigate(Screen.LanguageSelection.route) {
+                            popUpTo(Screen.Splash.route) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
+            composable(route = Screen.LanguageSelection.route) {
+                LanguageSelectionScreen(
+                    onContinue = {
+                        navController.navigate(Screen.Onboarding.route) {
+                            popUpTo(Screen.LanguageSelection.route) { inclusive = true }
+                        }
                     }
                 )
             }
@@ -276,7 +292,7 @@ fun AppNavigation(
                 LoginScreen(
                     onNavigateToHome = {
                         navController.navigate(Screen.Home.route) {
-                            popUpTo(Screen.Welcome.route) { inclusive = true }
+                            popUpTo(0) { inclusive = true }
                         }
                     },
                     onNavigateToSignUp = { navController.navigate(Screen.SignUp.route) },
@@ -308,11 +324,11 @@ fun AppNavigation(
                     onNavigateToOnboarding = { role ->
                         if (role == com.example.food.data.model.UserRole.VENDOR) {
                             navController.navigate(Screen.VendorRegistration.route) {
-                                popUpTo(Screen.Welcome.route) { inclusive = true }
+                                popUpTo(0) { inclusive = true }
                             }
                         } else {
                             navController.navigate(Screen.Home.route) {
-                                popUpTo(Screen.Welcome.route) { inclusive = true }
+                                popUpTo(0) { inclusive = true }
                             }
                         }
                     },
